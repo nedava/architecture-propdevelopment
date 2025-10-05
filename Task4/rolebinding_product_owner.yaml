@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: smart-home-owner-rolebinding
+  namespace: smart-home
+subjects:
+- kind: User
+  name: smart_home_product_owner
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: smart-home-product-owner-role
+  apiGroup: rbac.authorization.k8s.io
